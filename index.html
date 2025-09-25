@@ -82,39 +82,56 @@
   <table>
     <tr>
       <th>2000m</th>
-      <th>3000m</th>
+      <th>2400m</th>
     </tr>
     <tr>
       <td><input type="text" value="6:40" name="" id="input2000"></td>
-      <td><input type="text" value="10:00" name="" id="input3000"></td>
+      <td><input type="text" value="8:00" name="" id="input2400"></td>
     </tr>
     <tr>
       <td><button id="btn2000" onclick="inputEvent2000()">計算</button></td>
-      <td><button id="btn3000" onclick="inputEvent3000()">計算</button></td>
+      <td><button id="btn2400" onclick="inputEvent2400()">計算</button></td>
     </tr>
   </table>
   <table>
     <tr>
+      <th>3000m</th>
       <th>5000m</th>
+    </tr>
+    <tr>
+      <td><input type="text" value="10:00" name="" id="input3000"></td>
+      <td><input type="text" value="16:40" name="" id="input5000"></td>
+    </tr>
+    <tr>
+      <td><button id="btn3000" onclick="inputEvent3000()">計算</button></td>
+      <td><button id="btn5000" onclick="inputEvent5000()">計算</button></td>
+    </tr>
+  </table>
+  <table>
+    <tr>
+      <th>8000m</th>
       <th>10000m</th>
     </tr>
     <tr>
-      <td><input type="text" value="16:40" name="" id="input5000"></td>
+      <td><input type="text" value="26:40" name="" id="input8000"></td>
       <td><input type="text" value="33:20" name="" id="input10000"></td>
     </tr>
     <tr>
-      <td><button id="btn5000" onclick="inputEvent5000()">計算</button></td>
+      <td><button id="btn8000" onclick="inputEvent8000()">計算</button></td>
       <td><button id="btn10000" onclick="inputEvent10000()">計算</button></td>
     </tr>
   </table>
+
   <script>
     const input400 = document.getElementById('input400');
     const input800 = document.getElementById('input800');
     const input1000 = document.getElementById('input1000');
     const input1500 = document.getElementById('input1500');
     const input2000 = document.getElementById('input2000');
+    const input2400 = document.getElementById('input2400');
     const input3000 = document.getElementById('input3000');
     const input5000 = document.getElementById('input5000');
+    const input8000 = document.getElementById('input8000');
     const input10000 = document.getElementById('input10000');
     
     function textToSeconds(txt) {
@@ -136,8 +153,10 @@
     let time1000 = 200;
     let time1500 = 300;
     let time2000 = 400;
+    let time2400 = 480;
     let time3000 = 600;
     let time5000 = 1000;
+    let time8000 = 1600;
     let time10000 = 2000;
 
     let time100 = 20;
@@ -167,6 +186,11 @@
       inputEvent();
     }
 
+    function inputEvent2400() {
+      time100 = textToSeconds(input2400.value)/24;
+      inputEvent();
+    }
+
     function inputEvent3000() {
       time100 = textToSeconds(input3000.value)/30;
       inputEvent();
@@ -174,6 +198,11 @@
 
     function inputEvent5000() {
       time100 = textToSeconds(input5000.value)/50;
+      inputEvent();
+    }
+
+    function inputEvent8000() {
+      time100 = textToSeconds(input8000.value)/80;
       inputEvent();
     }
 
@@ -188,16 +217,20 @@
       time1000 = time100*10;
       time1500 = time100*15;
       time2000 = time100*20;
+      time2400 = time100*24;
       time3000 = time100*30;
       time5000 = time100*50;
+      time8000 = time100*80;
       time10000 = time100*100;
       input400.value = secondsToText(time400);
       input800.value = secondsToText(time800);
       input1000.value = secondsToText(time1000);
       input1500.value = secondsToText(time1500);
       input2000.value = secondsToText(time2000);
+      input2400.value = secondsToText(time2400);
       input3000.value = secondsToText(time3000);
       input5000.value = secondsToText(time5000);
+      input8000.value = secondsToText(time8000);
       input10000.value = secondsToText(time10000);
     }
   </script>
